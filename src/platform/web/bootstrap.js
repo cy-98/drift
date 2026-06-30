@@ -14,6 +14,24 @@ import { assetUrl } from '../../base-path.js'
 const LOAD_START = performance.now()
 const storage = createWebStorage()
 
+function allowNativeTextOps(el) {
+  return el?.closest?.('input, textarea, select, [contenteditable="true"]')
+}
+
+document.addEventListener(
+  'selectstart',
+  (e) => {
+    if (allowNativeTextOps(e.target)) return
+    e.preventDefault()
+  },
+  { passive: false },
+)
+
+document.addEventListener('contextmenu', (e) => {
+  if (allowNativeTextOps(e.target)) return
+  e.preventDefault()
+})
+
 const canvas = document.getElementById('canvas')
 const webglError = document.getElementById('webgl-error')
 const loadingEl = document.getElementById('loading')
