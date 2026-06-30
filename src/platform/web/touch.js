@@ -102,6 +102,8 @@ export function createTouch(getSettings, { onEngage }) {
       keys.s = move.y > 0.22
       keys.a = move.x < -0.22
       keys.d = move.x > 0.22
+      // Mobile has no Shift key — treat boost as always on (same ×5.5 → hyper ramp as PC).
+      keys.shift = true
       if (lookDx !== 0 || lookDy !== 0) {
         onRotate(lookDx * sens, lookDy * sens)
         lookDx = 0
